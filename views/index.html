@@ -1,32 +1,62 @@
 <!DOCTYPE html>
-
 <html>
-   <head>
-      <title>Timestamp Microservice | freeCodeCamp.org</title>
-      <link rel="shortcut icon" href="https://cdn.freecodecamp.org/universal/favicons/favicon-32x32.png" type="image/x-icon"/>
-      <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" type="text/css">
-      <link href="style.css" rel="stylesheet" type="text/css">
-   </head>
+<head>
+  <title>Exercise Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    form { margin-bottom: 20px; border: 1px solid #ccc; padding: 15px; }
+    label { display: block; margin-top: 10px; }
+    input, button { padding: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Exercise Tracker</h1>
 
-   <body>
-    <h1>Timestamp Microservice</h1>
-    <hr />
-    <div class="container">
-      <h2>Example Usage:</h2>
-      <ul>
-        <li><a href="api/2015-12-25">[project url]/api/2015-12-25</a></li>
-        <li><a href="api/1451001600000">[project url]/api/1451001600000</a></li>
-      </ul>
+  <!-- Create a user -->
+  <form action="/api/users" method="POST">
+    <h3>Create User</h3>
+    <label>Username:
+      <input type="text" name="username" required>
+    </label>
+    <button type="submit">Create</button>
+  </form>
 
-      <h2>Example Output:</h2>
-      <p>
-        <code>{"unix":1451001600000, "utc":"Fri, 25 Dec 2015 00:00:00 GMT"}</code>
-      </p>
-    </div>
-    <div class="footer">
-      <p>
-        By <a href="https://www.freecodecamp.org/">freeCodeCamp.org</a>
-      </p>
-    </div>
-  </body>
-</html>
+  <!-- Show all users -->
+  <form action="/api/users" method="GET">
+    <h3>Show All Users</h3>
+    <button type="submit">Get Users</button>
+  </form>
+
+  <!-- Add an exercise -->
+  <form action="/api/users/[USER_ID]/exercises" method="POST">
+    <h3>Add Exercise</h3>
+    <label>User ID:
+      <input type="text" name="_id" placeholder="Replace in URL manually" required>
+    </label>
+    <label>Description:
+      <input type="text" name="description" required>
+    </label>
+    <label>Duration (mins):
+      <input type="number" name="duration" required>
+    </label>
+    <label>Date (optional):
+      <input type="date" name="date">
+    </label>
+    <p><strong>NOTE:</strong> Replace `[USER_ID]` in form `action` URL with actual user ID before submitting.</p>
+    <button type="submit">Add Exercise</button>
+  </form>
+
+  <!-- Get exercise log -->
+  <form action="/api/users/[USER_ID]/logs" method="GET">
+    <h3>Get User Logs</h3>
+    <label>From (yyyy-mm-dd):
+      <input type="date" name="from">
+    </label>
+    <label>To (yyyy-mm-dd):
+      <input type="date" name="to">
+    </label>
+    <label>Limit:
+      <input type="number" name="limit">
+    </label>
+    <p><strong>NOTE:</strong> Replace `[USER_ID]` in form `action` URL with actual user ID before submitting.</p>
+    <butt
